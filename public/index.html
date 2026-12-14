@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orderly · Orders &amp; Sales</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">O</span> Orderly</div>
+      <nav class="nav" aria-label="Main">
+        <a href="#/dashboard" data-view="dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>
+          Dashboard
+        </a>
+        <a href="#/orders" data-view="orders">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10l1 2h3v2H3V6h3zm-2 6h14l-1.2 9.1A2 2 0 0 1 15.8 21H8.2a2 2 0 0 1-2-1.9z"/></svg>
+          Orders
+        </a>
+        <a href="#/products" data-view="products">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7zm0 2.3L18.6 8 12 11.7 5.4 8zM5 9.7l6 3.4v6.6l-6-3.4zm8 10v-6.6l6-3.4v6.6z"/></svg>
+          Products
+        </a>
+      </nav>
+      <div class="sidebar-foot muted">Demo app for Playwright</div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <h1 id="page-title">Dashboard</h1>
+        <div class="user">
+          <div class="avatar" aria-hidden="true" id="user-initials"></div>
+          <div class="user-meta">
+            <span id="user-name" data-testid="user-name"></span>
+            <span id="user-role" class="role-badge" data-testid="user-role"></span>
+          </div>
+          <button id="logout-btn" class="btn btn-ghost">Log out</button>
+        </div>
+      </header>
+      <main id="view" class="view"></main>
+    </div>
+  </div>
+
+  <!-- New order dialog -->
+  <dialog id="order-dialog" aria-labelledby="order-dialog-title">
+    <form id="order-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="order-dialog-title">New order</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+      </div>
+      <div id="order-form-error" class="alert alert-error" role="alert" hidden></div>
+
+      <label for="order-customer">Customer</label>
+      <select id="order-customer" name="customerId"></select>
+      <p class="field-error" id="err-customerId"></p>
+
+      <label for="order-product">Product</label>
+      <select id="order-product" name="productId"></select>
+      <p class="field-error" id="err-productId"></p>
+
+      <label for="order-quantity">Quantity</label>
+      <input id="order-quantity" name="quantity" type="number" min="1" max="100" value="1" />
+      <p class="field-error" id="err-quantity"></p>
+
+      <div class="total-preview">
+        <span>Order total</span>
+        <strong data-testid="order-total-preview">$0.00</strong>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Create order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Order detail dialog -->
+  <dialog id="detail-dialog" aria-labelledby="detail-title">
+    <div class="dialog-head">
+      <h2 id="detail-title">Order</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close">×</button>
+    </div>
+    <dl class="detail-grid" id="detail-fields" data-testid="order-details"></dl>
+    <form id="status-form" class="status-form">
+      <label for="detail-status">Status</label>
+      <div class="status-row">
+        <select id="detail-status" name="status"></select>
+        <button type="submit" class="btn primary">Update status</button>
+      </div>
+      <p class="muted small" id="detail-note"></p>
+    </form>
+  </dialog>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

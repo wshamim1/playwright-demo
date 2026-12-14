@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · Orderly</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="login-body">
+  <main class="login-card">
+    <div class="brand brand-lg"><span class="brand-mark">O</span> Orderly</div>
+    <h1>Sign in to your account</h1>
+    <p class="muted">Track orders, sales and inventory in one place.</p>
+
+    <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+
+    <form id="login-form" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" placeholder="you@company.com" />
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" />
+
+      <button type="submit" class="btn primary btn-block">Sign in</button>
+    </form>
+
+    <div class="demo-creds" data-testid="demo-credentials">
+      <strong>Demo accounts</strong>
+      <div>Admin: <code>admin@demo.com</code> / <code>password123</code></div>
+      <div>Viewer: <code>viewer@demo.com</code> / <code>viewer123</code></div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('login-form');
+    const errorBox = document.getElementById('login-error');
+
+    fetch('/api/me').then((r) => { if (r.ok) location.replace('/'); });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorBox.hidden = true;
+      const email = form.email.value.trim();
+      const password = form.password.value;
+      if (!email || !password) {
+        errorBox.textContent = 'Please enter your email and password.';
+        errorBox.hidden = false;
+        return;
+      }
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      btn.textContent = 'Signing in…';
+      const res = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      if (res.ok) {
+        location.href = '/';
+        return;
+      }
+      const data = await res.json().catch(() => ({}));
+      errorBox.textContent = data.error || 'Sign in failed';
+      errorBox.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Sign in';
+    });
+  </script>
+</body>
+</html>

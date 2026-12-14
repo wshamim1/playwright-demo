@@ -1,0 +1,9 @@
+node_modules/
+data/
+test-results/
+playwright-report/
+blob-report/
+playwright/.auth/
+playwright/.cache/
+.DS_Store
+playwright/mcp-output/
