@@ -33,6 +33,8 @@ npm start                           # run the app at http://localhost:3000
 npm test                            # run the whole test suite (starts its own server)
 ```
 
+Using Claude Code? The repo also includes a **Playwright MCP** server, so the assistant can drive a real browser against the app. See [section 10](#10-playwright-mcp-ai-driven-browser).
+
 Demo accounts:
 
 | Role   | Email             | Password      | Can do                                  |
@@ -107,6 +109,7 @@ playwright-demo/
 │   ├── products.spec.ts    # catalog, stock, navigation
 │   ├── viewer.spec.ts      # read-only role
 │   └── api.spec.ts         # REST API without a browser
+├── .mcp.json               # Playwright MCP server for Claude Code (section 10)
 └── playwright.config.ts
 ```
 

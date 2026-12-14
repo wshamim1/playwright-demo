@@ -72,6 +72,22 @@ test.describe('Orders list', () => {
     await ordersPage.sort.selectOption({ label: 'Lowest total' });
     await expect(ordersPage.rows.first()).toHaveAttribute('data-order-number', 'ORD-1002');
   });
+
+  test('sort by oldest first', async ({ ordersPage }) => {
+    // Seeded orders were placed in order-number order, so oldest first is ORD-1001 … ORD-1020.
+    const oldestFirst = Array.from({ length: SEED.orderCount }, (_, i) => `ORD-${1001 + i}`);
+
+    await ordersPage.sort.selectOption({ label: 'Oldest first' });
+    await expect(ordersPage.sort).toHaveValue('oldest');
+    await expect.poll(() => ordersPage.orderNumbers()).toEqual(oldestFirst);
+    await expect(ordersPage.count).toHaveText(`${SEED.orderCount} orders`);
+  });
+
+  test('oldest first combines with the status filter', async ({ ordersPage }) => {
+    await ordersPage.sort.selectOption({ label: 'Oldest first' });
+    await ordersPage.statusFilter.selectOption('shipped');
+    await expect.poll(() => ordersPage.orderNumbers()).toEqual(['ORD-1011', 'ORD-1013', 'ORD-1014', 'ORD-1015']);
+  });
 });
 
 test.describe('Create order', () => {

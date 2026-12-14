@@ -165,7 +165,7 @@ async function renderOrders() {
           <option value="total_desc">Highest total</option>
           <option value="total_asc">Lowest total</option>
         </select>
-        <span class="result-count" data-testid="order-count"></span>
+        <span class="result-count" id="order-count" data-testid="order-count"></span>
         <span class="spacer"></span>
         ${isAdmin() ? '<button class="btn primary" id="new-order-btn">+ New order</button>' : ''}
       </div>
